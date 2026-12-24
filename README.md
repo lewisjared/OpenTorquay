@@ -126,3 +126,7 @@ This provisional timing estimate is based on remote tests in one room.
 The last-command sensors identify the command source. The bridge cannot
 confirm motor or light state, detect missed commands or hear the remote
 while transmitting. A light button is a short press only.
+
+## Licence
+
+OpenTorquay is available under the [MIT licence](LICENSE), including version 0.1.0.
