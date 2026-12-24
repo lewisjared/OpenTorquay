@@ -8,3 +8,7 @@ secrets*.yaml
 .env*
 .DS_Store
 .local/
+*.kicad_prl
+*.kicad_pcb-bak
+*-backups/
+~*.lck

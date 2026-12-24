@@ -1,0 +1,2190 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "63f7fbde-245f-55bf-9d46-f8c07a91ec62")
+	(paper "A4")
+	(title_block
+		(title "OpenTorquay   /   433 MHz carrier")
+		(rev "A")
+	)
+	(lib_symbols
+		(symbol "OpenTorquay:C1_Cap"
+			(pin_names
+				(offset 1)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "C"
+				(at 3 -5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1 1)
+						(thickness 0.15)
+					)
+				)
+			)
+			(property "Value" "C1_Cap"
+				(at 17 -5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1 1)
+						(thickness 0.15)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "C1_Cap_0_1"
+				(rectangle
+					(start 0 2.54)
+					(end 24.13 -5.08)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(symbol "C1_Cap_1_1"
+				(pin passive line
+					(at 29.21 0 180)
+					(length 5.08)
+					(name "1"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 29.21 -2.54 180)
+					(length 5.08)
+					(name "2"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "OpenTorquay:C2_Cap"
+			(pin_names
+				(offset 1)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "C"
+				(at 3 -5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1 1)
+						(thickness 0.15)
+					)
+				)
+			)
+			(property "Value" "C2_Cap"
+				(at 17 -5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1 1)
+						(thickness 0.15)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "C2_Cap_0_1"
+				(rectangle
+					(start 0 2.54)
+					(end 24.13 -5.08)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(symbol "C2_Cap_1_1"
+				(pin passive line
+					(at 29.21 0 180)
+					(length 5.08)
+					(name "1"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 29.21 -2.54 180)
+					(length 5.08)
+					(name "2"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "OpenTorquay:J1_Socket"
+			(pin_names
+				(offset 1)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "J"
+				(at 3 -5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1 1)
+						(thickness 0.15)
+					)
+				)
+			)
+			(property "Value" "J1_Socket"
+				(at 17 -5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1 1)
+						(thickness 0.15)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "J1_Socket_0_1"
+				(rectangle
+					(start 0 2.54)
+					(end 24.13 -38.1)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(symbol "J1_Socket_1_1"
+				(pin passive line
+					(at 29.21 0 180)
+					(length 5.08)
+					(name "3V3"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 29.21 -2.54 180)
+					(length 5.08)
+					(name "GND"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 29.21 -5.08 180)
+					(length 5.08)
+					(name "D15"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 29.21 -7.62 180)
+					(length 5.08)
+					(name "D2"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 29.21 -10.16 180)
+					(length 5.08)
+					(name "D4"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 29.21 -12.7 180)
+					(length 5.08)
+					(name "RX2"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 29.21 -15.24 180)
+					(length 5.08)
+					(name "TX2"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+					(number "7"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 29.21 -17.78 180)
+					(length 5.08)
+					(name "D5"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+					(number "8"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 29.21 -20.32 180)
+					(length 5.08)
+					(name "D18"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+					(number "9"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 29.21 -22.86 180)
+					(length 5.08)
+					(name "D19"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+					(number "10"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 29.21 -25.4 180)
+					(length 5.08)
+					(name "D21"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+					(number "11"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 29.21 -27.94 180)
+					(length 5.08)
+					(name "RX0"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+					(number "12"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 29.21 -30.48 180)
+					(length 5.08)
+					(name "TX0"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+					(number "13"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 29.21 -33.02 180)
+					(length 5.08)
+					(name "D22"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+					(number "14"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 29.21 -35.56 180)
+					(length 5.08)
+					(name "D23"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+					(number "15"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "OpenTorquay:J2_Socket"
+			(pin_names
+				(offset 1)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "J"
+				(at 3 -5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1 1)
+						(thickness 0.15)
+					)
+				)
+			)
+			(property "Value" "J2_Socket"
+				(at 17 -5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1 1)
+						(thickness 0.15)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "J2_Socket_0_1"
+				(rectangle
+					(start 0 2.54)
+					(end 24.13 -38.1)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(symbol "J2_Socket_1_1"
+				(pin passive line
+					(at 29.21 0 180)
+					(length 5.08)
+					(name "VIN"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 29.21 -2.54 180)
+					(length 5.08)
+					(name "GND"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 29.21 -5.08 180)
+					(length 5.08)
+					(name "D13"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 29.21 -7.62 180)
+					(length 5.08)
+					(name "D12"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 29.21 -10.16 180)
+					(length 5.08)
+					(name "D14"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 29.21 -12.7 180)
+					(length 5.08)
+					(name "D27"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 29.21 -15.24 180)
+					(length 5.08)
+					(name "D26"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+					(number "7"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 29.21 -17.78 180)
+					(length 5.08)
+					(name "D25"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+					(number "8"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 29.21 -20.32 180)
+					(length 5.08)
+					(name "D33"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+					(number "9"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 29.21 -22.86 180)
+					(length 5.08)
+					(name "D32"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+					(number "10"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 29.21 -25.4 180)
+					(length 5.08)
+					(name "D35"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+					(number "11"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 29.21 -27.94 180)
+					(length 5.08)
+					(name "D34"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+					(number "12"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 29.21 -30.48 180)
+					(length 5.08)
+					(name "VN"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+					(number "13"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 29.21 -33.02 180)
+					(length 5.08)
+					(name "VP"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+					(number "14"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 29.21 -35.56 180)
+					(length 5.08)
+					(name "EN"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+					(number "15"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "OpenTorquay:J3_Socket"
+			(pin_names
+				(offset 1)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "J"
+				(at 3 -5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1 1)
+						(thickness 0.15)
+					)
+				)
+			)
+			(property "Value" "J3_Socket"
+				(at 17 -5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1 1)
+						(thickness 0.15)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "J3_Socket_0_1"
+				(rectangle
+					(start 0 2.54)
+					(end 24.13 -20.32)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(symbol "J3_Socket_1_1"
+				(pin passive line
+					(at 29.21 0 180)
+					(length 5.08)
+					(name "GND"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 29.21 -2.54 180)
+					(length 5.08)
+					(name "VCC"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 29.21 -5.08 180)
+					(length 5.08)
+					(name "GDO0"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 29.21 -7.62 180)
+					(length 5.08)
+					(name "CSN"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 29.21 -10.16 180)
+					(length 5.08)
+					(name "SCK"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 29.21 -12.7 180)
+					(length 5.08)
+					(name "MOSI"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 29.21 -15.24 180)
+					(length 5.08)
+					(name "MISO"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+					(number "7"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 29.21 -17.78 180)
+					(length 5.08)
+					(name "GDO2"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+					(number "8"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+	)
+	(text "J1 / J2    30-pin DevKit, USB at pin 1 end    |    J3    Ebyte E07-M1101D, SMA left    |    C1 / C2    non-polar"
+		(exclude_from_sim no)
+		(at 120 139.7 0)
+		(effects
+			(font
+				(size 1.2 1.2)
+				(thickness 0.15)
+			)
+		)
+		(uuid "ad75897a-496b-405e-9112-299dca7bbffc")
+	)
+	(no_connect
+		(at 130.81 60.96)
+		(uuid "01d4c05b-649c-516c-a83c-d24237199e33")
+	)
+	(no_connect
+		(at 72.39 55.88)
+		(uuid "10a49764-bfe3-50c9-b42a-593e969bff16")
+	)
+	(no_connect
+		(at 130.81 55.88)
+		(uuid "170e5115-e1a5-591a-802a-571d627fab6a")
+	)
+	(no_connect
+		(at 72.39 63.5)
+		(uuid "1f4dff2b-b2b9-5d8c-bb31-c386e00df3af")
+	)
+	(no_connect
+		(at 130.81 58.42)
+		(uuid "3756127e-d9b9-589d-870a-03dc3a314caa")
+	)
+	(no_connect
+		(at 130.81 68.58)
+		(uuid "42c61de8-13ac-558a-8336-b4a0dea4b1ed")
+	)
+	(no_connect
+		(at 130.81 71.12)
+		(uuid "439a8c90-2037-5b3e-9e2c-95386d7a5508")
+	)
+	(no_connect
+		(at 72.39 68.58)
+		(uuid "6cdb6b6b-9726-54ab-928c-623819a592f1")
+	)
+	(no_connect
+		(at 130.81 86.36)
+		(uuid "8ba94e45-0e70-5ab0-8dec-13477f3b9e6a")
+	)
+	(no_connect
+		(at 130.81 78.74)
+		(uuid "8f90dd5f-771d-57ca-a691-e07218649a05")
+	)
+	(no_connect
+		(at 130.81 73.66)
+		(uuid "9fb1abf6-c6bc-5845-8fa1-2136510974a3")
+	)
+	(no_connect
+		(at 72.39 60.96)
+		(uuid "c12f1d46-cc21-551d-8678-0677f1605abc")
+	)
+	(no_connect
+		(at 130.81 83.82)
+		(uuid "d2588dc0-3363-5f79-a4a9-f44770213ebf")
+	)
+	(no_connect
+		(at 130.81 66.04)
+		(uuid "d41203f9-3696-537e-b511-409d69f5278b")
+	)
+	(no_connect
+		(at 130.81 76.2)
+		(uuid "d5f576fc-ad5c-531e-b081-d92983d92953")
+	)
+	(no_connect
+		(at 130.81 81.28)
+		(uuid "d90e07dc-6996-57c8-931d-ab8bb1687ab0")
+	)
+	(no_connect
+		(at 72.39 58.42)
+		(uuid "da497a6f-372f-54c6-b37f-e3eba5707879")
+	)
+	(no_connect
+		(at 130.81 63.5)
+		(uuid "e3712490-1f2f-5bd6-a85c-50616f67da1e")
+	)
+	(no_connect
+		(at 72.39 78.74)
+		(uuid "eb6522f4-6496-5418-94fc-d11870d14d50")
+	)
+	(no_connect
+		(at 72.39 81.28)
+		(uuid "edcc3f91-d4cf-519c-a31d-0d2fe479c495")
+	)
+	(no_connect
+		(at 130.81 50.8)
+		(uuid "f04587b1-daed-59f4-b8c8-2c69ff26d197")
+	)
+	(wire
+		(pts
+			(xy 72.39 76.2) (xy 77.47 76.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0b28faf4-dc09-5d19-b4f3-4a33b188ce83")
+	)
+	(wire
+		(pts
+			(xy 191.77 96.52) (xy 196.85 96.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1aa20fbf-525e-572a-8a67-734624433f9f")
+	)
+	(wire
+		(pts
+			(xy 191.77 63.5) (xy 196.85 63.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "259b31db-c1fd-59e2-ac00-e7213aed59d3")
+	)
+	(wire
+		(pts
+			(xy 191.77 114.3) (xy 196.85 114.3)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "29a30286-f1ee-56fc-9aa6-12d05b90b387")
+	)
+	(wire
+		(pts
+			(xy 72.39 66.04) (xy 77.47 66.04)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "438ef141-fa45-5785-bc37-deed7ea29d8e")
+	)
+	(wire
+		(pts
+			(xy 191.77 60.96) (xy 196.85 60.96)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4431e042-a6a7-59b9-9b98-f52323bc5035")
+	)
+	(wire
+		(pts
+			(xy 191.77 50.8) (xy 196.85 50.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "46d7c1f3-398d-52a1-9f62-cae62e510643")
+	)
+	(wire
+		(pts
+			(xy 191.77 58.42) (xy 196.85 58.42)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "587b80b8-fbb9-5517-b552-4da36e2a5c7f")
+	)
+	(wire
+		(pts
+			(xy 72.39 86.36) (xy 77.47 86.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "61440614-89bf-5934-8105-7f120ea57dba")
+	)
+	(wire
+		(pts
+			(xy 130.81 53.34) (xy 135.89 53.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6f1bd3f7-43df-5cb1-ba70-bd81548e7767")
+	)
+	(wire
+		(pts
+			(xy 72.39 71.12) (xy 77.47 71.12)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "740c3373-f752-5698-a05d-31651b9319e0")
+	)
+	(wire
+		(pts
+			(xy 191.77 53.34) (xy 196.85 53.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "78feb6da-fd7c-564c-99d5-3296790f9ccb")
+	)
+	(wire
+		(pts
+			(xy 72.39 53.34) (xy 77.47 53.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "850619a5-a609-5768-9be4-0ee131f58e9f")
+	)
+	(wire
+		(pts
+			(xy 191.77 66.04) (xy 196.85 66.04)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "94e27c5e-77b0-555d-a23f-534ab6ad893c")
+	)
+	(wire
+		(pts
+			(xy 191.77 68.58) (xy 196.85 68.58)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b57e192e-9811-5c46-8730-284e7fc8e01c")
+	)
+	(wire
+		(pts
+			(xy 72.39 50.8) (xy 77.47 50.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b6c13128-c6fb-5cf8-abb2-64cdf3a19e2a")
+	)
+	(wire
+		(pts
+			(xy 72.39 73.66) (xy 77.47 73.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d2be75f5-21bb-5a16-ad06-1154c2882a70")
+	)
+	(wire
+		(pts
+			(xy 72.39 83.82) (xy 77.47 83.82)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e9701e75-104a-55f7-ab74-f12b85801515")
+	)
+	(wire
+		(pts
+			(xy 191.77 93.98) (xy 196.85 93.98)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ee95defb-28f2-5c46-ab73-82af579e74f0")
+	)
+	(wire
+		(pts
+			(xy 191.77 116.84) (xy 196.85 116.84)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f815adc7-1049-531d-95ea-b6f2a5ab5738")
+	)
+	(wire
+		(pts
+			(xy 191.77 55.88) (xy 196.85 55.88)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fd75b593-d248-5874-a695-14b8aaa3429d")
+	)
+	(label "MOSI"
+		(at 77.47 86.36 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "20869f5d-6ac9-5ea4-a45e-6c4b78663582")
+	)
+	(label "RX_DATA"
+		(at 196.85 68.58 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "21df5d0f-1640-5a5f-9a29-39372a69c60f")
+	)
+	(label "3V3"
+		(at 196.85 53.34 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "32061aea-5ef4-5e2d-a7b1-c2becf0c255e")
+	)
+	(label "CS"
+		(at 77.47 76.2 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "3725ba7c-0cb4-548a-99b9-99375381d1c7")
+	)
+	(label "GND"
+		(at 77.47 53.34 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "3bede73c-73af-54c5-b989-1fcc050e3b5e")
+	)
+	(label "MISO"
+		(at 196.85 66.04 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "49ac474c-8546-5421-9a5c-5700b0df671c")
+	)
+	(label "TX_DATA"
+		(at 196.85 55.88 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "4b82f810-5161-5b16-8f3c-41b55d629515")
+	)
+	(label "CS"
+		(at 196.85 58.42 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "50771502-deda-5bdd-92a5-cab954e78227")
+	)
+	(label "3V3"
+		(at 196.85 114.3 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "75fa455f-5a82-531d-a0c3-ff387bf6e8ef")
+	)
+	(label "TX_DATA"
+		(at 77.47 66.04 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "911d6722-c33b-592a-8930-356156ea5546")
+	)
+	(label "MISO"
+		(at 77.47 73.66 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "9b31aabb-c5b0-5af4-a8dd-4a7b5841fd73")
+	)
+	(label "SCK"
+		(at 77.47 71.12 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "9dbd6c26-0477-5d50-b363-13fc593c96f7")
+	)
+	(label "MOSI"
+		(at 196.85 63.5 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "a6d339ab-3ee1-5258-b008-32fb46d14dfb")
+	)
+	(label "GND"
+		(at 196.85 96.52 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "b0dfdffe-61dc-59cd-ab1f-6a4555c270f3")
+	)
+	(label "GND"
+		(at 135.89 53.34 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "b1b43579-338d-5113-b283-40651ea334d9")
+	)
+	(label "GND"
+		(at 196.85 116.84 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "b68853ac-2d5f-52a4-8c87-94ba1b47c277")
+	)
+	(label "3V3"
+		(at 77.47 50.8 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "baa1a954-026b-535b-b137-d2ba6a182d0c")
+	)
+	(label "GND"
+		(at 196.85 50.8 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "bc3fc5ca-6549-558c-a9a0-d7254fc837fd")
+	)
+	(label "3V3"
+		(at 196.85 93.98 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "c360dbbf-3606-5790-9708-e0dc727d8b44")
+	)
+	(label "SCK"
+		(at 196.85 60.96 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "c3bb03e6-67d2-51a0-9fcd-427bbc3e40b4")
+	)
+	(label "RX_DATA"
+		(at 77.47 83.82 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "eef40cce-2fbf-557a-bc1e-6bddc1f0b554")
+	)
+	(symbol
+		(lib_id "OpenTorquay:C1_Cap")
+		(at 162.56 93.98 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "344675fe-8a8f-5809-b0d3-0a88f4d5e21f")
+		(property "Reference" "C1"
+			(at 165.56 88.9 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "100nF"
+			(at 179.56 88.9 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Footprint" "OpenTorquay:C1_Cap"
+			(at 162.56 93.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 162.56 93.98 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 162.56 93.98 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "5844d784-e10d-59b3-885f-d8a47c461812")
+		)
+		(pin "2"
+			(uuid "6ba0c477-c7b5-5d4c-9055-a29ef8435b75")
+		)
+		(instances
+			(project "OpenTorquay"
+				(path "/63f7fbde-245f-55bf-9d46-f8c07a91ec62"
+					(reference "C1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "OpenTorquay:C2_Cap")
+		(at 162.56 114.3 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "55d49fe1-5353-57b6-8e3b-b888e878e112")
+		(property "Reference" "C2"
+			(at 165.56 109.22 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "10uF"
+			(at 179.56 109.22 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Footprint" "OpenTorquay:C2_Cap"
+			(at 162.56 114.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 162.56 114.3 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 162.56 114.3 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "d134b1fc-971d-5942-878b-1a2270647f08")
+		)
+		(pin "2"
+			(uuid "d3f2b8c9-75fb-5733-8ae7-be46bd1d12f7")
+		)
+		(instances
+			(project "OpenTorquay"
+				(path "/63f7fbde-245f-55bf-9d46-f8c07a91ec62"
+					(reference "C2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "OpenTorquay:J2_Socket")
+		(at 101.6 50.8 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "e70c4a74-8225-5f9c-acb3-bd837063d662")
+		(property "Reference" "J2"
+			(at 104.6 45.72 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "DevKit R"
+			(at 118.6 45.72 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Footprint" "OpenTorquay:J2_Socket"
+			(at 101.6 50.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 101.6 50.8 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 101.6 50.8 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "aa6d5d42-6318-5902-b792-0d4a12048266")
+		)
+		(pin "2"
+			(uuid "72ecef3b-f7cb-5bc7-8b88-3c90dae09dde")
+		)
+		(pin "3"
+			(uuid "bca3c3ce-c21a-596c-bd11-914f1e9442d9")
+		)
+		(pin "4"
+			(uuid "8cdcaf75-bbac-52eb-ad2c-04b50e8e42ca")
+		)
+		(pin "5"
+			(uuid "f3c1002f-7fb4-569b-b52b-c73132c753f7")
+		)
+		(pin "6"
+			(uuid "d8ac9f71-18c2-5781-b524-bf52988f33e3")
+		)
+		(pin "7"
+			(uuid "ff6dbbef-1eab-55f4-9602-0686736dc6a5")
+		)
+		(pin "8"
+			(uuid "6c2ba873-0682-56c5-9a97-e8b79ba04ade")
+		)
+		(pin "9"
+			(uuid "cca36808-2f1b-5ee4-b7ad-79a64ec69285")
+		)
+		(pin "10"
+			(uuid "e782c401-f763-5ee1-aa54-fcd2484d5381")
+		)
+		(pin "11"
+			(uuid "5606244f-fac7-54c7-a4f7-6b19dec38c7f")
+		)
+		(pin "12"
+			(uuid "8a59b87d-fbe0-5692-bbcd-2b19c9272be8")
+		)
+		(pin "13"
+			(uuid "d49f42cb-ef3b-521e-829f-1fbf76e399df")
+		)
+		(pin "14"
+			(uuid "b561b089-0155-52df-90fd-a2b251b78539")
+		)
+		(pin "15"
+			(uuid "625811b8-84ec-5fd1-a762-0c0f67e2bf19")
+		)
+		(instances
+			(project "OpenTorquay"
+				(path "/63f7fbde-245f-55bf-9d46-f8c07a91ec62"
+					(reference "J2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "OpenTorquay:J3_Socket")
+		(at 162.56 50.8 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "ef5de559-0cd9-5ccb-9a38-532d9e95521a")
+		(property "Reference" "J3"
+			(at 165.56 45.72 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "E07-M1101D"
+			(at 179.56 45.72 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Footprint" "OpenTorquay:J3_Socket"
+			(at 162.56 50.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 162.56 50.8 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 162.56 50.8 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "0b0421a1-b8a8-53f9-b0b0-239ae9539d06")
+		)
+		(pin "2"
+			(uuid "62264216-3b2b-5a2c-b087-d4fa94ad41ad")
+		)
+		(pin "3"
+			(uuid "44a531bd-96e0-5391-a964-b91a3a1be477")
+		)
+		(pin "4"
+			(uuid "81937d0a-0874-508d-8e96-3bdbf9ac19e4")
+		)
+		(pin "5"
+			(uuid "74c85a38-9a1b-52a5-be10-ee3b4ffb3824")
+		)
+		(pin "6"
+			(uuid "9c46465c-7171-5070-99cd-1a1d0f910349")
+		)
+		(pin "7"
+			(uuid "68f8567f-4ae5-5852-829d-118ceec7e372")
+		)
+		(pin "8"
+			(uuid "d6273195-39a3-5885-8dba-ac6d46e2644f")
+		)
+		(instances
+			(project "OpenTorquay"
+				(path "/63f7fbde-245f-55bf-9d46-f8c07a91ec62"
+					(reference "J3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "OpenTorquay:J1_Socket")
+		(at 43.18 50.8 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "fa6b9827-ea00-5df5-90d5-294cb9b12101")
+		(property "Reference" "J1"
+			(at 46.18 45.72 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "DevKit L"
+			(at 60.18 45.72 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Footprint" "OpenTorquay:J1_Socket"
+			(at 43.18 50.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 43.18 50.8 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 43.18 50.8 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "9b561c8e-767b-5667-8f98-061de52bfd29")
+		)
+		(pin "2"
+			(uuid "b4a8b35b-06b6-56e9-89a4-7833eced60d8")
+		)
+		(pin "3"
+			(uuid "ba9d9d3c-70ef-52f7-9f18-370441eb749d")
+		)
+		(pin "4"
+			(uuid "78c27c82-f504-55e9-9211-93e139143da4")
+		)
+		(pin "5"
+			(uuid "8284fdbf-875c-5db4-9163-909be8901cd9")
+		)
+		(pin "6"
+			(uuid "ecda0247-ce19-5c33-a3d2-1ad413ac47cb")
+		)
+		(pin "7"
+			(uuid "eddcd4aa-27d1-5ed8-b020-fef4ba457752")
+		)
+		(pin "8"
+			(uuid "1b803d92-c700-5b84-8318-50eb79933db7")
+		)
+		(pin "9"
+			(uuid "cd1af875-b897-5103-ba88-362932035186")
+		)
+		(pin "10"
+			(uuid "ea788c75-c6bd-5798-b07e-18e314f4d34f")
+		)
+		(pin "11"
+			(uuid "4c48c978-7dda-5b0c-baec-0a131ee00ee9")
+		)
+		(pin "12"
+			(uuid "f3baff89-0901-5c7d-aaae-423676e6eb22")
+		)
+		(pin "13"
+			(uuid "bd176dd5-824e-57a8-a417-98a98c91da0a")
+		)
+		(pin "14"
+			(uuid "cab7fb19-e947-5404-88fc-3c6cfc48098b")
+		)
+		(pin "15"
+			(uuid "e4ce1f0a-a477-5593-b454-b38409da6c09")
+		)
+		(instances
+			(project "OpenTorquay"
+				(path "/63f7fbde-245f-55bf-9d46-f8c07a91ec62"
+					(reference "J1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+)

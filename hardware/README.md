@@ -15,5 +15,36 @@ Verify module orientation before applying power.
 | GDO2 / RX | GPIO22 |
 | GDO0 / TX | GPIO17 (TX2) |
 
-Leave TX disconnected for the receive-only listener. There's no PCB release yet.
-Future revisions should include editable schematics, layout, BOM and fabrication outputs.
+Leave TX disconnected for the receive-only listener on a breadboard.
+The carrier connects TX permanently.
+
+## Revision A · prototype
+
+![Bare carrier rendered in KiCad](carrier/OpenTorquay.png)
+
+Open [the project](carrier/OpenTorquay.kicad_pro) with KiCad 10. Keep the
+project symbol and footprint libraries alongside it. See the
+[schematic](carrier/OpenTorquay.pdf) and [full-size fit check](carrier/Fit-check.pdf).
+The PCB is a 76.20 × 43.18 mm two-layer carrier with four 3.2 mm mounting
+holes. It uses the DevKit USB connector for power and programming.
+No additional power source or level shifter is required.
+
+| Reference | Qty | Part |
+|---|---:|---|
+| J1, J2 | 2 | 1×15 female socket, 2.54 mm pitch, 25.40 mm between rows |
+| J3 | 1 | 2×4 female socket, 2.54 mm pitch |
+| C1 | 1 | 100 nF ceramic, 10 V or higher, 2.54 mm lead pitch |
+| C2 | 1 | 10 µF non-polar ceramic, 10 V or higher, 2.54 mm lead pitch |
+| Modules | 1 each | 30-pin ESP32 DevKit and E07-M1101D-SMA with 433 MHz antenna |
+
+Use capacitors with bodies small enough to fit the 6.35 mm spacing between centres.
+J1 pin 1 is 3V3 and J2 pin 1 is VIN. With the USB end up, the radio
+antenna points left and the square J3 pad at bottom right is pin 1 (GND).
+Verify the [Ebyte pinout](https://techfun.sk/wp-content/uploads/2020/10/E07-M1101D-SMA_Usermanual_EN_v1.30.pdf#page=5)
+against your board revision. Keep the ESP32 antenna clear of metal.
+
+**Before ordering**, print the fit check at actual size, measure the outline
+and align both modules with the holes. Check row spacing, USB access, radio
+orientation, standoff positions and capacitor clearance. KiCad checks cover
+the electrical layout. Module envelopes and RF performance have not been
+verified on a physical prototype. Do not assume other 30-pin boards fit.
