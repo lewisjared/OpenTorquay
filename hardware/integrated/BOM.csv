@@ -1,0 +1,30 @@
+Ref,Value,Footprint
+U1,ESP32-WROOM-32E-N4,OpenTorquay:WROOM-32E-4L
+U2,CH340C,Package_SO:SOIC-16_3.9x9.9mm_P1.27mm
+U3,AP7361C-33E-13,Package_TO_SOT_SMD:SOT-223-3_TabPin2
+J2,Female socket 2x4 2.54mm,Connector_PinHeader_2.54mm:PinHeader_2x04_P2.54mm_Vertical
+J1,USB4105-GF-A,Connector_USB:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal
+D1,USBLC6-2SC6,Package_TO_SOT_SMD:SOT-23-6
+Q1,MMBT3904,Package_TO_SOT_SMD:SOT-23
+Q2,MMBT3904,Package_TO_SOT_SMD:SOT-23
+R1,5.1k,Resistor_SMD:R_0603_1608Metric
+R2,5.1k,Resistor_SMD:R_0603_1608Metric
+R3,10k,Resistor_SMD:R_0603_1608Metric
+R4,10k,Resistor_SMD:R_0603_1608Metric
+R5,10k,Resistor_SMD:R_0603_1608Metric
+R6,10k,Resistor_SMD:R_0603_1608Metric
+R7,2.2k,Resistor_SMD:R_0603_1608Metric
+D2,Green,LED_SMD:LED_0603_1608Metric
+C1,100n,Capacitor_SMD:C_0603_1608Metric
+C2,1u,Capacitor_SMD:C_0603_1608Metric
+C3,10u,Capacitor_SMD:C_0805_2012Metric
+C4,100n,Capacitor_SMD:C_0603_1608Metric
+C5,100n,Capacitor_SMD:C_0603_1608Metric
+C6,4.7u,Capacitor_SMD:C_0805_2012Metric
+C7,10u,Capacitor_SMD:C_0805_2012Metric
+C8,100n,Capacitor_SMD:C_0603_1608Metric
+C9,10u,Capacitor_SMD:C_0805_2012Metric
+SW1,B3U-1000P RESET,Button_Switch_SMD:SW_SPST_B3U-1000P
+SW2,B3U-1000P BOOT,Button_Switch_SMD:SW_SPST_B3U-1000P
+RF1,E07-M1101D-SMA,Plug into J2
+ANT1,433 MHz SMA antenna,Attach to RF1

@@ -1,4 +1,7 @@
-# Carrier board
+# OpenTorquay hardware
+
+[Revision B](integrated/) integrates the ESP32, USB-C and regulator.
+Revision A below accepts the original development board.
 
 The tested breadboard uses a classic ESP32 DevKit and an Ebyte E07-M1101D
 433 MHz module with an antenna. Use 3.3 V logic and a common ground.
