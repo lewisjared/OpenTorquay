@@ -1,0 +1,107 @@
+# Shared half-duplex radio. Leave room for the 204 ms transmission.
+remote_transmitter:
+  pin: GPIO17
+  carrier_duty_percent: 100%
+  non_blocking: true
+  on_transmit:
+    then:
+      - cc1101.begin_tx
+  on_complete:
+    then:
+      - cc1101.begin_rx
+
+script:
+  - id: discover
+    parameters:
+      candidate: int
+    then:
+      - lambda: |-
+          auto &l = torquay_learning();
+          if (!l.active(millis())) return;
+          const int a = id(learned_a) ? id(learned_a) : ${eglo_a_prefix};
+          const int b = id(learned_b) ? id(learned_b) : ${eglo_b_prefix};
+          int room = l.accept(candidate, a, b, millis());
+          if (!room) {
+            id(learning_status).publish_state("Already assigned");
+            return;
+          }
+          if (room == 1) id(learned_a) = candidate;
+          else id(learned_b) = candidate;
+          id(learning_status).publish_state(room == 1 ? "Learned A" : "Learned B");
+  - id: send_word
+    mode: queued
+    max_runs: 10
+    parameters:
+      word: int
+    then:
+      - remote_transmitter.transmit_raw:
+          code: !lambda |-
+            std::vector<int32_t> pulses;
+            pulses.reserve(300);
+            for (int frame = 0; frame < 6; ++frame) {
+              for (int bit = 23; bit >= 0; --bit) {
+                bool one = (word >> bit) & 1;
+                pulses.push_back(one ? 750 : 280);
+                pulses.push_back(one ? -280 : -750);
+              }
+              pulses.push_back(280);
+              pulses.push_back(-9100);
+            }
+            return pulses;
+      - delay: 260ms
+
+packages:
+  lamp_a: !include
+    file: light-room.yaml
+    vars:
+      room: a
+      slot: 1
+      label: ${room_a_name}
+      prefix: ${eglo_a_prefix}
+      seed: ${seed_a}
+  room_a: !include
+    file: room.yaml
+    vars:
+      room: a
+      slot: 1
+      label: ${room_a_name}
+      prefix: ${eglo_a_prefix}
+      legacy: Fan A off
+  lamp_b: !include
+    file: light-room.yaml
+    vars:
+      room: b
+      slot: 2
+      label: ${room_b_name}
+      prefix: ${eglo_b_prefix}
+      seed: ${seed_b}
+  room_b: !include
+    file: room.yaml
+    vars:
+      room: b
+      slot: 2
+      label: ${room_b_name}
+      prefix: ${eglo_b_prefix}
+      legacy: Fan B off
+
+globals:
+  - id: observing
+    type: bool
+    initial_value: 'false'
+
+text_sensor:
+  - platform: template
+    id: learning_status
+    name: Remote learning
+    entity_category: diagnostic
+    update_interval: never
+
+interval:
+  - interval: 1s
+    then:
+      - lambda: |-
+          auto &l = torquay_learning();
+          if (l.slot && !l.active(millis())) {
+            l.slot = 0;
+            id(learning_status).publish_state("Timed out");
+          }

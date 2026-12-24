@@ -1,0 +1,182 @@
+fan:
+  - platform: template
+    id: fan_${room}
+    name: "${label} fan"
+    speed_count: 5
+    restore_mode: NO_RESTORE
+    on_state:
+      - lambda: |-
+          if (id(observing)) return;
+          id(sleep_${room}).turn_off();
+          const int speeds[] = {1, 0, 21, 13, 9, 10};
+          int level = x->state ? x->speed : 0;
+          if (level >= 0 && level <= 5)
+            id(command_${room}).execute(speeds[level], true);
+
+text_sensor:
+  - platform: template
+    id: last_${room}
+    name: "${label} last command"
+    update_interval: never
+
+script:
+  - id: ramp_${room}
+    mode: restart
+    then:
+      - lambda: |-
+          id(command_${room}).execute(0x5C, true);
+          id(command_${room}).execute(0x0D, true);
+      - delay: 30min
+      - lambda: id(command_${room}).execute(0x15, true);
+      - delay: 60min
+      - lambda: id(command_${room}).execute(0x00, true);
+  - id: pause_${room}
+    mode: restart
+    then:
+      - delay: 2h
+      - switch.turn_off: hold_${room}
+  - id: expiry_${room}
+    mode: restart
+    parameters:
+      hours: int
+    then:
+      - delay: !lambda return hours * 3600000U;
+      - lambda: |-
+          id(observing) = true;
+          id(fan_${room}).state = false;
+          id(fan_${room}).publish_state();
+          id(observing) = false;
+          id(last_${room}).publish_state("Timer elapsed (estimated)");
+
+  - id: command_${room}
+    parameters:
+      cmd: int
+      send: bool
+    then:
+      - lambda: |-
+          unsigned address = id(learned_${room}) ? id(learned_${room}) : ${prefix};
+          if (!address) return;
+          int level = -1, hours = 0;
+          const char *label;
+          switch (cmd) {
+            case 0x01: level = 0; label = "Off"; break;
+            case 0x00: level = 1; label = "Speed 1"; break;
+            case 0x15: level = 2; label = "Speed 2"; break;
+            case 0x0D: level = 3; label = "Speed 3"; break;
+            case 0x09: level = 4; label = "Speed 4"; break;
+            case 0x0A: level = 5; label = "Speed 5"; break;
+            case 0x5B: label = "Light on"; break;
+            case 0x5C: label = "Light off"; break;
+            case 0xBC: label = "Light toggle"; break;
+            case 0x0E: label = "Direction toggle"; break;
+            case 0x16: hours = 1; label = "Timer 1h"; break;
+            case 0x14: hours = 2; label = "Timer 2h"; break;
+            case 0x06: hours = 4; label = "Timer 4h"; break;
+            case 0x08: hours = 8; label = "Timer 8h"; break;
+            default: return;
+          }
+          if (hours || (!send && level >= 0)) {
+            id(sleep_${room}).turn_off();
+            id(hold_${room}).turn_on();
+          }
+          if (send) id(send_word).execute((address << 8) | cmd);
+          if (cmd == 0xBC || cmd == 0x5B || cmd == 0x5C) {
+            torquay_lamp<'${room}'>().observe(cmd, millis());
+            id(sync_${room}).execute();
+          }
+          if (hours) id(expiry_${room}).execute(hours);
+          if (level == 0) id(expiry_${room}).stop();
+          auto &f = *id(fan_${room});
+          if (level >= 0 && (f.state != (level > 0) || (level && f.speed != level))) {
+            id(observing) = true;
+            f.state = level > 0;
+            if (level) f.speed = level;
+            f.publish_state();
+            id(observing) = false;
+          }
+          id(last_${room}).publish_state(std::string(send ? "Bridge: " : "Remote: ") + label);
+
+button:
+  - platform: template
+    name: "${legacy}"
+    on_press:
+      - lambda: id(command_${room}).execute(1, true);
+  - platform: template
+    name: "${label} toggle light"
+    icon: mdi:lightbulb
+    on_press:
+      - lambda: id(command_${room}).execute(0xBC, true);
+  - platform: template
+    name: "${label} reverse direction"
+    icon: mdi:swap-horizontal
+    on_press:
+      - lambda: id(command_${room}).execute(0x0E, true);
+  - platform: template
+    name: "${label} sleep 1h"
+    icon: mdi:timer-outline
+    on_press:
+      - lambda: id(command_${room}).execute(0x16, true);
+  - platform: template
+    name: "${label} sleep 2h"
+    icon: mdi:timer-outline
+    on_press:
+      - lambda: id(command_${room}).execute(0x14, true);
+  - platform: template
+    name: "${label} sleep 4h"
+    icon: mdi:timer-outline
+    on_press:
+      - lambda: id(command_${room}).execute(0x06, true);
+  - platform: template
+    name: "${label} sleep 8h"
+    icon: mdi:timer-outline
+    on_press:
+      - lambda: id(command_${room}).execute(0x08, true);
+  - platform: template
+    name: "${label} learn remote"
+    entity_category: config
+    on_press:
+      - lambda: |-
+          auto &l = torquay_learning();
+          l.slot = 0;
+          if (id(learned_${room}) || (${prefix})) {
+            id(learning_status).publish_state("Already assigned");
+            return;
+          }
+          l.arm(${slot}, millis());
+          id(learning_status).publish_state("Press fan Off within 30s");
+
+globals:
+  - id: learned_${room}
+    type: uint16_t
+    restore_value: true
+    initial_value: '0'
+
+switch:
+  - platform: template
+    id: sleep_${room}
+    name: "${label} sleep mode"
+    icon: mdi:weather-night
+    restore_mode: ALWAYS_OFF
+    optimistic: true
+    turn_on_action:
+      - if:
+          condition:
+            lambda: return id(learned_${room}) || (${prefix});
+          then:
+            - script.execute: ramp_${room}
+          else:
+            - delay: 50ms
+            - switch.turn_off: sleep_${room}
+    turn_off_action:
+      - script.stop: ramp_${room}
+  - platform: template
+    id: hold_${room}
+    name: "${label} manual override"
+    icon: mdi:hand-back-right
+    restore_mode: ALWAYS_OFF
+    optimistic: true
+    turn_on_action:
+      - switch.turn_off: sleep_${room}
+      - script.execute: pause_${room}
+    turn_off_action:
+      - script.stop: pause_${room}

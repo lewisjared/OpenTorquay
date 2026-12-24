@@ -1,0 +1,46 @@
+# Optional package. Wire ESP32 TX2 (GPIO17) to GDO0 before installing.
+remote_transmitter:
+  pin: GPIO17
+  carrier_duty_percent: 100%
+  non_blocking: true
+  on_transmit:
+    then:
+      - cc1101.begin_tx
+  on_complete:
+    then:
+      - cc1101.begin_rx
+
+script:
+  - id: send_fan_off
+    mode: single
+    parameters:
+      word: int
+    then:
+      - remote_transmitter.transmit_raw:
+          code: !lambda |-
+            std::vector<int32_t> pulses;
+            pulses.reserve(300);
+            for (int frame = 0; frame < 6; ++frame) {
+              for (int bit = 23; bit >= 0; --bit) {
+                bool one = (word >> bit) & 1;
+                pulses.push_back(one ? 750 : 280);
+                pulses.push_back(one ? -280 : -750);
+              }
+              pulses.push_back(280);
+              pulses.push_back(-9100);
+            }
+            return pulses;
+
+button:
+  - platform: template
+    name: "Fan A off"
+    on_press:
+      - script.execute:
+          id: send_fan_off
+          word: !secret eglo_a_off
+  - platform: template
+    name: "Fan B off"
+    on_press:
+      - script.execute:
+          id: send_fan_off
+          word: !secret eglo_b_off

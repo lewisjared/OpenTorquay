@@ -1,0 +1,83 @@
+globals:
+  - id: saved_light_${room}
+    type: int
+    restore_value: true
+    initial_value: '${seed}'
+
+esphome:
+  on_boot:
+    priority: -100
+    then:
+      - lambda: |-
+          torquay_lamp<'${room}'>().restore(id(saved_light_${room}));
+          id(sync_${room}).execute();
+
+output:
+  - platform: template
+    id: virtual_${room}
+    type: float
+    write_action:
+      - lambda: return;
+
+light:
+  - platform: monochromatic
+    id: light_${room}
+    name: "${label} ceiling light"
+    output: virtual_${room}
+    default_transition_length: 0s
+    gamma_correct: 1
+    on_state:
+      - lambda: |-
+          auto &m = torquay_lamp<'${room}'>();
+          if (!m.ready || m.publishing) return;
+          if (!id(learned_${room}) && !(${prefix})) return;
+          auto &v = id(light_${room}).remote_values;
+          m.request(v.is_on(), v.get_brightness());
+
+select:
+  - platform: template
+    id: correction_${room}
+    name: "${label} light calibration"
+    entity_category: config
+    optimistic: false
+    options: ["Unconfirmed", "Off (10%)", "Off (50%)", "Off (100%)", "On (10%)", "On (50%)", "On (100%)"]
+    set_action:
+      - lambda: |-
+          auto &m = torquay_lamp<'${room}'>();
+          if (x == "Unconfirmed") m.calibrated = false;
+          else m.correct(x[1] == 'n', x.find("100%") != std::string::npos ? 100 : x.find("50%") != std::string::npos ? 50 : 10);
+          id(sync_${room}).execute();
+
+script:
+  - id: sync_${room}
+    then:
+      - lambda: |-
+          auto &m = torquay_lamp<'${room}'>();
+          id(saved_light_${room}) = m.saved();
+          m.publishing = true;
+          auto call = id(light_${room}).make_call();
+          call.set_transition_length(0);
+          call.set_brightness(m.level / 100.0f);
+          call.set_state(m.on);
+          call.set_save(false);
+          call.perform();
+          m.publishing = false;
+          std::string status = m.on ? "On (" : "Off (";
+          status += std::to_string(m.level) + "%)";
+          id(correction_${room}).publish_state(m.calibrated ? status : "Unconfirmed");
+
+interval:
+  - interval: 50ms
+    then:
+      - lambda: |-
+          auto &m = torquay_lamp<'${room}'>();
+          if (!m.ready || id(send_word).is_running()) return;
+          unsigned address = id(learned_${room}) ? id(learned_${room}) : ${prefix};
+          if (!address) return;
+          int cmd = m.tick(millis());
+          if (!cmd) return;
+          id(send_word).execute((address << 8) | cmd);
+          if (m.target < 0) {
+            id(sync_${room}).execute();
+            id(last_${room}).publish_state(m.on ? "Bridge: Light on" : "Bridge: Light off");
+          }

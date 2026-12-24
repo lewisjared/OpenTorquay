@@ -1,0 +1,10 @@
+__pycache__/
+.esphome/
+secrets*.yaml
+*.local.yaml
+*.csv
+!captures.csv
+*.log
+.env*
+.DS_Store
+.local/

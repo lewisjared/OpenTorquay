@@ -1,0 +1,76 @@
+# Example for a classic ESP32 DevKit. Verify GPIOs before wiring.
+esphome:
+  name: eglo-listener
+  friendly_name: EGLO listener
+  on_boot:
+    priority: -100
+    then:
+      - cc1101.begin_rx
+
+esp32:
+  board: esp32dev
+  framework:
+    type: esp-idf
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+
+api:
+  encryption:
+    key: !secret eglo_api_key
+
+ota:
+  - platform: esphome
+    password: !secret eglo_ota_password
+
+logger:
+  level: DEBUG
+
+spi:
+  clk_pin: GPIO18
+  miso_pin: GPIO19
+  mosi_pin: GPIO23
+
+cc1101:
+  cs_pin: GPIO21
+  frequency: 433.92MHz
+  modulation_type: ASK/OOK
+
+remote_receiver:
+  pin: GPIO22  # GDO2
+  filter: 80us
+  idle: 10ms
+  buffer_size: 10kb
+  # For raw diagnostics, replace the entire on_raw block with "dump: raw".
+  on_raw:
+    then:
+      - lambda: |-
+          // Frames contain 24 mark/space pairs and a short stop mark.
+          auto brief = [](int v) { return v >= 180 && v <= 400; };
+          auto wide = [](int v) { return v >= 600 && v <= 900; };
+          unsigned previous = 0, count = 0;
+          auto report = [&]() {
+            if (count) ESP_LOGI("eglo", "0x%06X (%u frames)", previous, count);
+          };
+          for (size_t start = 0; start + 49 <= x.size(); ++start) {
+            if (start && x[start - 1] > -6000) continue;
+            if (!brief(x[start + 48])) continue;
+            if (start + 49 < x.size() && x[start + 49] > -6000) continue;
+            unsigned word = 0;
+            size_t i = start;
+            for (; i < start + 48; i += 2) {
+              int mark = x[i], space = -x[i + 1];
+              if (brief(mark) && wide(space)) word <<= 1;
+              else if (wide(mark) && brief(space)) word = (word << 1) | 1;
+              else break;
+            }
+            if (i != start + 48) continue;
+            if (word != previous) {
+              report();
+              previous = word;
+              count = 0;
+            }
+            ++count;
+          }
+          report();

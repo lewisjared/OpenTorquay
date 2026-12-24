@@ -1,0 +1,73 @@
+blueprint:
+  name: OpenTorquay bedroom cooling
+  description: >
+    Opt in by enabling the automation. Choose a room sensor in Celsius.
+    Checks every five minutes. Manual override and sleep mode take priority.
+  domain: automation
+  input:
+    fan_entity:
+      name: Room fan
+      selector:
+        entity:
+          filter:
+            - domain: fan
+    temperature:
+      name: Room temperature (°C)
+      selector:
+        entity:
+          filter:
+            - domain: sensor
+              device_class: temperature
+    hold:
+      name: Manual override
+      selector:
+        entity:
+          filter:
+            - domain: switch
+    sleep:
+      name: Sleep mode
+      selector:
+        entity:
+          filter:
+            - domain: switch
+triggers:
+  - trigger: time_pattern
+    minutes: "/5"
+variables:
+  fan_id: !input fan_entity
+  temp_id: !input temperature
+conditions:
+  - condition: state
+    entity_id: !input hold
+    state: "off"
+  - condition: state
+    entity_id: !input sleep
+    state: "off"
+  - condition: template
+    value_template: >-
+      {{ states(fan_id) in ['on', 'off'] and is_number(states(temp_id))
+         and state_attr(temp_id, 'unit_of_measurement') == '°C'
+         and -10 < states(temp_id)|float < 50 }}
+actions:
+  - variables:
+      current: "{{ (state_attr(fan_id,'percentage') | int(0) // 20) if is_state(fan_id,'on') else 0 }}"
+      temp: "{{ states(temp_id) | float }}"
+  - variables:
+      target: >-
+        {% set rising = [21.5,23.5,25.5,27.5,29.5] | select('le', temp) | list | length %}
+        {% set falling = [20.5,22.5,24.5,26.5,28.5] | select('le', temp) | list | length %}
+        {{ rising if rising > current else falling if falling < current else current }}
+  - condition: template
+    value_template: "{{ current != target }}"
+  - if: "{{ target == 0 }}"
+    then:
+      - action: fan.turn_off
+        target:
+          entity_id: !input fan_entity
+    else:
+      - action: fan.turn_on
+        target:
+          entity_id: !input fan_entity
+        data:
+          percentage: "{{ target * 20 }}"
+mode: single
