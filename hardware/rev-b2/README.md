@@ -44,9 +44,6 @@ with the assembler if hand fitting it is impractical.
 The 39 automated placements total about US$8.41 per board using public
 first-tier prices at the time of review. The four manual parts add US$11.76
 using B.1 allowances, including the [US$9.11 SMA](https://www.digikey.com/en/products/detail/amphenol-rf/132289/1989875).
-Keep the [SAMZO alternative](https://jlcpcb.com/partdetail/x/C41416675)
-out of the order until the pin spacing, board gap, contact length and
-enclosure are checked. Its listed US$0.61 price is excluded from the budget.
 Validate the L122 Murata HN series substitution and Y1 load on the prototype.
 
 The CSV uses base for Basic and expand for Extended. At the
@@ -54,6 +51,25 @@ The CSV uses base for Basic and expand for Extended. At the
 per Extended type, 13 types add US$39 per batch before any discounts.
 Recheck these fees at quote time. Excludes board fabrication, other assembly
 charges, minimum quantities, tax, freight, power supply and case.
+
+## J2 fit check
+
+Retain Amphenol 132289. Run `uv run --with sexpdata python verify_sma.py`
+in this directory to check the routed board and BOM. B.2 has a 1.50 × 4.48 mm
+top signal pad and four ground lands of the same size at ±4.25 mm, starting
+0.60 mm in from the board edge. These are shortened lands. Their centres
+agree with the [Amphenol drawing](https://www.amphenolrf.com/assets/file/4065786470).
+The [KiCad STEP model](https://gitlab.com/kicad/libraries/kicad-packages3D/-/blob/master/Connector_Coaxial.3dshapes/SMA_Amphenol_132289_EdgeMount.step)
+has a nominal 1.73 mm slot. Confirm finished thickness, solder fillets and
+launch performance on a sample before a batch build.
+
+- Reject [SAMZO C41416675, drawing SMAKE165-P093](https://datasheet.lcsc.com/datasheet/pdf/a4815fe50337ab1da667046b5eece8a8.pdf?productCode=C41416675).
+  The vertical jack needs a centre hole and four ground holes on a 5.1 mm
+  square. J2 has no drills. The 1.6 mm callout measures the metal flange.
+- Reject [Adafruit 1865, drawing C2387-001](https://cdn-shop.adafruit.com/product-files/1865/C2387-001_datasheet.pdf)
+  on B.2. Its ground tabs extend to ±3.25 mm. The nearest ground pad edges
+  are at ±3.50 mm, leaving a gap on both sides. A new footprint would also
+  require checking the via fence and enclosure.
 
 Local footprints derive from KiCad 10.0.9 RF_Module:ESP32-S3-WROOM-1,
 Connector_Coaxial:SMA_Amphenol_132289_EdgeMount and Package_DFN_QFN:
