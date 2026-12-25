@@ -3,8 +3,8 @@
 An independent ESPHome RF bridge for EGLO Torquay fans with stepped LED lights.
 The listener example is receive-only. The two-room bridge adds fan and light controls.
 
-[Rev B.5](hardware/rev-b5/) is the prototype with onboard CC1101, SMA and native USB.
-It uses [eglo-b1.yaml](eglo-b1.yaml) alongside the bridge files below.
+[Rev B.6](hardware/rev-b6/) is the prototype with ESP32-C6, onboard CC1101, SMA and native USB.
+It uses [eglo-b6.yaml](eglo-b6.yaml) alongside the bridge files below.
 
 ## Install the bridge
 

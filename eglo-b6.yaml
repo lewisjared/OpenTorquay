@@ -1,0 +1,27 @@
+packages:
+  bridge: !include eglo-bridge.yaml
+
+esphome:
+  name: torquay-b6
+  friendly_name: OpenTorquay B.6
+
+esp32:
+  board: esp32-c6-devkitc-1
+  flash_size: 4MB
+
+logger:
+  hardware_uart: USB_SERIAL_JTAG
+
+spi:
+  clk_pin: GPIO18
+  miso_pin: GPIO19
+  mosi_pin: GPIO20
+
+cc1101:
+  cs_pin: GPIO21
+
+remote_receiver:
+  pin: GPIO3
+
+remote_transmitter:
+  pin: GPIO22

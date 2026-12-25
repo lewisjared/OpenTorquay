@@ -1,5 +1,7 @@
 # OpenTorquay hardware
 
+[Revision B.6](rev-b6/) uses the ESP32-C6 and [its own firmware](../eglo-b6.yaml). The factory fits everything except the USB-C and SMA connectors.
+
 [Revision B.5](rev-b5/) uses 0.30 mm drills and a two-part factory assembly option. Local reflow is required for the ESP32-S3.
 
 [Revision B.4](rev-b4/) uses 0603 and 0805 chip parts and includes a partial assembly option.
