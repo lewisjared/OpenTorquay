@@ -1,5 +1,7 @@
 # OpenTorquay hardware
 
+[Revision B.3](rev-b3/) uses the Adafruit 1865 edge jack and B.1 firmware.
+
 [Revision B.2](rev-b2/) shrinks the PCB to 50 × 46 mm and uses the B.1 firmware profile.
 
 [Revision B.1](rev-b1/) puts the CC1101 and SMA on the PCB and uses an ESP32-S3.

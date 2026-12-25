@@ -1,0 +1,44 @@
+Ref,Value,Footprint,MPN,Code,Class,USD,Source
+U1,ESP32-S3-WROOM-1-N8,OpenTorquay:S3-WROOM-1-4L,ESP32-S3-WROOM-1-N8,C2913198,expand,4.3801,https://jlcpcb.com/partdetail/x/C2913198
+U2,CC1101RGPR,OpenTorquay:RGP0020H-cross,CC1101RGPR,C29953,expand,1.9188,https://jlcpcb.com/partdetail/x/C29953
+U3,AP7361C-33E-13,Package_TO_SOT_SMD:SOT-223-3_TabPin2,AP7361C-33E-13,C500795,expand,1.2062,https://jlcpcb.com/partdetail/x/C500795
+D1,USBLC6-2SC6,Package_TO_SOT_SMD:SOT-23-6,USBLC6-2SC6,C7519,expand,0.162,https://jlcpcb.com/partdetail/x/C7519
+D2,Red,LED_SMD:LED_0603_1608Metric,KT-0603R,C2286,base,0.0077,https://jlcpcb.com/partdetail/x/C2286
+Y1,26MHz CL16pF,Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm,G3226000161060,C555573,expand,0.0689,https://jlcpcb.com/partdetail/x/C555573
+L121,27nH,Inductor_SMD:L_0402_1005Metric,LQG15HS27NJ02D,C12669,expand,0.0184,https://jlcpcb.com/partdetail/x/C12669
+L123,27nH,Inductor_SMD:L_0402_1005Metric,LQG15HS27NJ02D,C12669,expand,0.0184,https://jlcpcb.com/partdetail/x/C12669
+L131,27nH,Inductor_SMD:L_0402_1005Metric,LQG15HS27NJ02D,C12669,expand,0.0184,https://jlcpcb.com/partdetail/x/C12669
+L122,22nH,Inductor_SMD:L_0402_1005Metric,LQG15HN22NG02D,C3910695,expand,0.0378,https://jlcpcb.com/partdetail/x/C3910695
+C1,100n,Capacitor_SMD:C_0603_1608Metric,CC0603KRX7R9BB104,C14663,base,0.0045,https://jlcpcb.com/partdetail/x/C14663
+C2,1u,Capacitor_SMD:C_0603_1608Metric,CL10A105KB8NNNC,C15849,base,0.0087,https://jlcpcb.com/partdetail/x/C15849
+C3,10u,Capacitor_SMD:C_0805_2012Metric,CL21A106KAYNNNE,C15850,base,0.0221,https://jlcpcb.com/partdetail/x/C15850
+C7,10u,Capacitor_SMD:C_0805_2012Metric,CL21A106KAYNNNE,C15850,base,0.0221,https://jlcpcb.com/partdetail/x/C15850
+C8,10u,Capacitor_SMD:C_0805_2012Metric,CL21A106KAYNNNE,C15850,base,0.0221,https://jlcpcb.com/partdetail/x/C15850
+C6,4.7u,Capacitor_SMD:C_0805_2012Metric,CL21A475KAQNNNE,C1779,base,0.0195,https://jlcpcb.com/partdetail/x/C1779
+C40,100n,Capacitor_SMD:C_0402_1005Metric,CL05B104KO5NNNC,C1525,base,0.0024,https://jlcpcb.com/partdetail/x/C1525
+C51,100n,Capacitor_SMD:C_0402_1005Metric,CL05B104KO5NNNC,C1525,base,0.0024,https://jlcpcb.com/partdetail/x/C1525
+C90,100n,Capacitor_SMD:C_0402_1005Metric,CL05B104KO5NNNC,C1525,base,0.0024,https://jlcpcb.com/partdetail/x/C1525
+C110,100n,Capacitor_SMD:C_0402_1005Metric,CL05B104KO5NNNC,C1525,base,0.0024,https://jlcpcb.com/partdetail/x/C1525
+C140,100n,Capacitor_SMD:C_0402_1005Metric,CL05B104KO5NNNC,C1525,base,0.0024,https://jlcpcb.com/partdetail/x/C1525
+C150,100n,Capacitor_SMD:C_0402_1005Metric,CL05B104KO5NNNC,C1525,base,0.0024,https://jlcpcb.com/partdetail/x/C1525
+C180,100n,Capacitor_SMD:C_0402_1005Metric,CL05B104KO5NNNC,C1525,base,0.0024,https://jlcpcb.com/partdetail/x/C1525
+C121,3.9p,Capacitor_SMD:C_0402_1005Metric,0402CG3R9C500NT,C1566,expand,0.0019,https://jlcpcb.com/partdetail/x/C1566
+C131,3.9p,Capacitor_SMD:C_0402_1005Metric,0402CG3R9C500NT,C1566,expand,0.0019,https://jlcpcb.com/partdetail/x/C1566
+C122,8.2p,Capacitor_SMD:C_0402_1005Metric,CL05C8R2CB5NNNC,C318599,expand,0.0091,https://jlcpcb.com/partdetail/x/C318599
+C123,5.6p,Capacitor_SMD:C_0402_1005Metric,0402CG5R6C500NT,C1574,expand,0.0044,https://jlcpcb.com/partdetail/x/C1574
+C124,220p,Capacitor_SMD:C_0402_1005Metric,0402CG221J500NT,C39122,expand,0.0043,https://jlcpcb.com/partdetail/x/C39122
+C125,220p,Capacitor_SMD:C_0402_1005Metric,0402CG221J500NT,C39122,expand,0.0043,https://jlcpcb.com/partdetail/x/C39122
+C81,27p,Capacitor_SMD:C_0402_1005Metric,0402CG270J500NT,C1557,expand,0.0017,https://jlcpcb.com/partdetail/x/C1557
+C101,27p,Capacitor_SMD:C_0402_1005Metric,0402CG270J500NT,C1557,expand,0.0017,https://jlcpcb.com/partdetail/x/C1557
+R1,5.1k,Resistor_SMD:R_0603_1608Metric,0603WAF5101T5E,C23186,base,0.0015,https://jlcpcb.com/partdetail/x/C23186
+R2,5.1k,Resistor_SMD:R_0603_1608Metric,0603WAF5101T5E,C23186,base,0.0015,https://jlcpcb.com/partdetail/x/C23186
+R3,10k,Resistor_SMD:R_0603_1608Metric,0603WAF1002T5E,C25804,base,0.0014,https://jlcpcb.com/partdetail/x/C25804
+R4,10k,Resistor_SMD:R_0603_1608Metric,0603WAF1002T5E,C25804,base,0.0014,https://jlcpcb.com/partdetail/x/C25804
+R5,22,Resistor_SMD:R_0402_1005Metric,0402WGF220JTCE,C25092,base,0.001,https://jlcpcb.com/partdetail/x/C25092
+R6,22,Resistor_SMD:R_0402_1005Metric,0402WGF220JTCE,C25092,base,0.001,https://jlcpcb.com/partdetail/x/C25092
+R7,2.2k,Resistor_SMD:R_0603_1608Metric,0603WAF2201T5E,C4190,base,0.0015,https://jlcpcb.com/partdetail/x/C4190
+R171,56k,Resistor_SMD:R_0603_1608Metric,0603WAF5602T5E,C23206,base,0.0016,https://jlcpcb.com/partdetail/x/C23206
+J1,USB4105-GF-A,Connector_USB:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal,USB4105-GF-A,,hand,0.95,B.1 budget
+J2,Adafruit 1865,OpenTorquay:SMA-1865,Adafruit 1865,,hand,2.5,https://www.adafruit.com/product/1865
+SW1,B3U-1000P,Button_Switch_SMD:SW_SPST_B3U-1000P,B3U-1000P,,hand,0.85,B.1 budget
+SW2,B3U-1000P,Button_Switch_SMD:SW_SPST_B3U-1000P,B3U-1000P,,hand,0.85,B.1 budget
