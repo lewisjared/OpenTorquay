@@ -18,3 +18,6 @@ uvx esphome@2026.12.2 compile --only-generate "$tmp/eglo-listener.yaml"
 cp light-room.yaml torquay.h eglo-bridge.yaml bridge.yaml room.yaml "$tmp/"
 printf "\neglo_a_prefix: '0x1234'\neglo_b_prefix: '0x5678'\n" >> "$tmp/secrets.yaml"
 uvx esphome@2026.12.2 compile --only-generate "$tmp/eglo-bridge.yaml"
+
+cp eglo-b1.yaml "$tmp/"
+uvx esphome@2026.12.2 compile --only-generate "$tmp/eglo-b1.yaml"

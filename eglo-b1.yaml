@@ -1,0 +1,28 @@
+# OpenTorquay B.1 only. Use a distinct node name for bench testing.
+packages:
+  bridge: !include eglo-bridge.yaml
+
+esphome:
+  name: torquay-b1
+  friendly_name: OpenTorquay B.1
+
+esp32:
+  board: esp32-s3-devkitc-1
+  flash_size: 8MB
+
+logger:
+  hardware_uart: USB_SERIAL_JTAG
+
+spi:
+  clk_pin: GPIO12
+  miso_pin: GPIO13
+  mosi_pin: GPIO11
+
+cc1101:
+  cs_pin: GPIO10
+
+remote_receiver:
+  pin: GPIO14
+
+remote_transmitter:
+  pin: GPIO9

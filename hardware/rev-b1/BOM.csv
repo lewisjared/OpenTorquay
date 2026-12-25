@@ -1,0 +1,43 @@
+Ref,Value,Footprint,Budget_USD,Basis,Selection
+U1,ESP32-S3-WROOM-1-N8,OpenTorquay:S3-WROOM-1-4L,5.66,DigiKey 1 pc,
+U2,CC1101RGPR,Package_DFN_QFN:Texas_RGP0020H_VQFN-20-1EP_4x4mm_P0.5mm_EP2.4x2.4mm_ThermalVias,4.28,DigiKey 1 pc,
+U3,AP7361C-33E-13,Package_TO_SOT_SMD:SOT-223-3_TabPin2,0.65,allowance,
+J2,132289,OpenTorquay:SMA-132289,9.11,DigiKey 1 pc,
+J1,USB4105-GF-A,Connector_USB:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal,0.95,allowance,
+D1,USBLC6-2SC6,Package_TO_SOT_SMD:SOT-23-6,0.55,allowance,
+Y1,26MHz CL16pF,Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm,0.85,allowance,Epson TSX-3225 26.0000MF10Z-B6
+SW1,B3U-1000P,Button_Switch_SMD:SW_SPST_B3U-1000P,0.85,allowance,
+SW2,B3U-1000P,Button_Switch_SMD:SW_SPST_B3U-1000P,0.85,allowance,
+R1,5.1k,Resistor_SMD:R_0603_1608Metric,0.05,allowance,1%
+R2,5.1k,Resistor_SMD:R_0603_1608Metric,0.05,allowance,1%
+R3,10k,Resistor_SMD:R_0603_1608Metric,0.05,allowance,1%
+R4,10k,Resistor_SMD:R_0603_1608Metric,0.05,allowance,1%
+R5,22,Resistor_SMD:R_0402_1005Metric,0.05,allowance,1%
+R6,22,Resistor_SMD:R_0402_1005Metric,0.05,allowance,1%
+R7,2.2k,Resistor_SMD:R_0603_1608Metric,0.05,allowance,1%
+D2,Green,LED_SMD:LED_0603_1608Metric,0.15,allowance,
+C1,100n,Capacitor_SMD:C_0603_1608Metric,0.10,allowance,X7R or X5R 10V minimum
+C2,1u,Capacitor_SMD:C_0603_1608Metric,0.17,allowance,X7R or X5R 10V minimum
+C3,10u,Capacitor_SMD:C_0805_2012Metric,0.17,allowance,X7R or X5R 10V minimum
+C6,4.7u,Capacitor_SMD:C_0805_2012Metric,0.17,allowance,X7R or X5R 10V minimum
+C7,10u,Capacitor_SMD:C_0805_2012Metric,0.17,allowance,X7R or X5R 10V minimum
+C8,10u,Capacitor_SMD:C_0805_2012Metric,0.17,allowance,X7R or X5R 10V minimum
+C131,3.9p,Capacitor_SMD:C_0402_1005Metric,0.10,allowance,C0G/NP0
+L131,27nH,Inductor_SMD:L_0402_1005Metric,0.20,allowance,Murata LQG15HS 5%
+C121,3.9p,Capacitor_SMD:C_0402_1005Metric,0.10,allowance,C0G/NP0
+L121,27nH,Inductor_SMD:L_0402_1005Metric,0.20,allowance,Murata LQG15HS 5%
+C124,220p,Capacitor_SMD:C_0402_1005Metric,0.10,allowance,C0G/NP0
+L122,22nH,Inductor_SMD:L_0402_1005Metric,0.20,allowance,Murata LQG15HS 5%
+C122,8.2p,Capacitor_SMD:C_0402_1005Metric,0.10,allowance,C0G/NP0
+L123,27nH,Inductor_SMD:L_0402_1005Metric,0.20,allowance,Murata LQG15HS 5%
+C123,5.6p,Capacitor_SMD:C_0402_1005Metric,0.10,allowance,C0G/NP0
+C125,220p,Capacitor_SMD:C_0402_1005Metric,0.10,allowance,C0G/NP0
+C81,27p,Capacitor_SMD:C_0402_1005Metric,0.10,allowance,C0G/NP0
+C101,27p,Capacitor_SMD:C_0402_1005Metric,0.10,allowance,C0G/NP0
+R171,56k,Resistor_SMD:R_0402_1005Metric,0.05,allowance,1%
+C51,100n,Capacitor_SMD:C_0402_1005Metric,0.10,allowance,X7R or X5R 10V minimum
+C40,100n,Capacitor_SMD:C_0402_1005Metric,0.10,allowance,X7R or X5R 10V minimum
+C90,100n,Capacitor_SMD:C_0402_1005Metric,0.10,allowance,X7R or X5R 10V minimum
+C110,100n,Capacitor_SMD:C_0402_1005Metric,0.10,allowance,X7R or X5R 10V minimum
+C140,100n,Capacitor_SMD:C_0402_1005Metric,0.10,allowance,X7R or X5R 10V minimum
+C180,100n,Capacitor_SMD:C_0402_1005Metric,0.10,allowance,X7R or X5R 10V minimum

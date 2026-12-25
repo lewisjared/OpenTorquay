@@ -1,5 +1,8 @@
 # OpenTorquay hardware
 
+[Revision B.1](rev-b1/) puts the CC1101 and SMA on the PCB and uses an ESP32-S3.
+It requires the B.1 firmware profile.
+
 [Revision B](integrated/) integrates the ESP32, USB-C and regulator.
 Revision A below accepts the original development board.
 
