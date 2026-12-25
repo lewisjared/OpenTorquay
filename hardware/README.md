@@ -1,5 +1,7 @@
 # OpenTorquay hardware
 
+[Revision B.5](rev-b5/) uses 0.30 mm drills and a two-part factory assembly option. Local reflow is required for the ESP32-S3.
+
 [Revision B.4](rev-b4/) uses 0603 and 0805 chip parts and includes a partial assembly option.
 
 [Revision B.3](rev-b3/) uses the Adafruit 1865 edge jack and B.1 firmware.
