@@ -1,5 +1,7 @@
 # OpenTorquay hardware
 
+[Revision B.4](rev-b4/) uses 0603 and 0805 chip parts and includes a partial assembly option.
+
 [Revision B.3](rev-b3/) uses the Adafruit 1865 edge jack and B.1 firmware.
 
 [Revision B.2](rev-b2/) shrinks the PCB to 50 × 46 mm and uses the B.1 firmware profile.
