@@ -44,7 +44,12 @@ Run the following from the repository root with KiCad 10 on PATH.
 uv run --with sexpdata python hardware/rev-b8/quote.py .local/b8-quote
 ```
 
-Upload the generated ZIP, JLC-BOM.csv and JLC-CPL.csv together. The top
+Upload the generated ZIP, JLC-BOM.csv and JLC-CPL.csv together.
+The JLC-specific CPL shifts U1 south 2.995 mm from the KiCad body centre
+to the midpoint of its pad rows and sets D1 to 0° for C7519. These corrections
+match the JLCONE preview. Do not apply them twice. Check D1 pin 1 at lower
+left and the U1 antenna overhang in the final production placement review.
+ The top
 stencil covers 27 placements, including the module, radio, crystal and USB protection.
 Fit the [18 remaining parts](Hand-fit.csv) locally, starting with the RF passives. Check the fine-pitch USB-C contacts
 under magnification and solder both sides of the SMA shell. Confirm the

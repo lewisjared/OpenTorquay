@@ -80,9 +80,19 @@ for ref in sorted(factory):
     order.append({"Comment": p["MPN"], "Designator": ref,
                   "Footprint": p["Footprint"].split(":")[-1], "LCSC Part #": p["Code"]})
     pos = positions[ref]
+    # JLCONE C6034714 locates U1 by its pad rows, not the module outline.
+    # KiCad local Y increases downwards, exported position Y increases upwards.
+    y = float(pos["PosY"])
+    rotation = float(pos["Rot"])
+    if ref == "U1":
+        assert rotation == 0 and p["Code"] == "C6034714"
+        y -= (-5.26 + 11.25) / 2
+    if ref == "D1":
+        assert rotation == 90 and p["Code"] == "C7519"
+        rotation -= 90  # JLC pin 1 at lower left at zero degrees
     selected.append({"Designator": ref, "Mid X": pos["PosX"] + "mm",
-                     "Mid Y": pos["PosY"] + "mm", "Layer": "Top",
-                     "Rotation": float(pos["Rot"]) % 360})
+                     "Mid Y": f"{y:.6f}mm", "Layer": "Top",
+                     "Rotation": rotation % 360})
 grouped = {}
 for row in order:
     code = row["LCSC Part #"]
