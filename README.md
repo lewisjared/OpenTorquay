@@ -1,135 +1,120 @@
 # OpenTorquay
 
-An independent ESPHome RF bridge for EGLO Torquay fans with stepped LED lights.
-The listener example is receive-only. The two-room bridge adds fan and light controls.
+Control up to two EGLO Torquay ceiling fans and their LED lights from Home Assistant with one ESPHome radio bridge. You can keep using the original remotes.
 
-[Rev B.6](hardware/rev-b6/) is the prototype with ESP32-C6, onboard CC1101, SMA and native USB.
-It uses [eglo-b6.yaml](eglo-b6.yaml) alongside the bridge files below.
+- **Fans** — Five speeds, reverse direction and 1, 2, 4 or 8-hour timers.
+- **Lights** — On, off and three brightness levels (10%, 50% and 100%).
+- **Remote learning** — Assign a handset to each room without pairing the fans again.
+- **Sleep mode** — Turn off the light and gradually slow the fan overnight.
+- **Automatic cooling** — Adjust fan speed using a room temperature sensor, with a two-hour manual override.
+- **State tracking** — See the last command, its source and the estimated fan and light settings.
 
-## Install the bridge
+**Compatibility** is confirmed only for the two five-speed Torquay handsets tested. The fans provide no feedback. The bridge estimates state from commands it sends or hears and can miss remote presses while transmitting.
 
-Download a tagged source archive and copy `eglo-bridge.yaml`, `bridge.yaml`,
-`room.yaml`, `light-room.yaml` and `torquay.h` together into ESPHome's config
-directory. Use [the wiring table](hardware/README.md), including TX.
-Set the Wi-Fi, API encryption and OTA secrets described below. Choose unique
-`room_a_name` and `room_b_name` labels before flashing. Run the bridge or
-the listener on a board, never both under the same device name.
+## Choose your hardware
 
-1. Start with both prefixes at zero for learning. Alternatively set two distinct
-   nonzero 16-bit prefixes using local ESPHome secrets.
-2. Open the ESPHome device in Home Assistant and press **Learn remote** for
-   one empty room. Press **Fan Off** on its handset within 30 seconds. This
-   turns off the fan. Keep other remotes idle while learning.
-3. Check **Remote learning** for Learned A or Learned B. Repeat for the
-   second room. The bridge learns the first matching repeated Off code.
-   No pairing procedure on the fan itself is required.
-4. Leave power connected for at least a minute for flash preferences to save.
-   Verify the controls with the area clear. Calibrate the lights below.
+| Hardware | ESPHome configuration | Status |
+| --- | --- | --- |
+| [ESP32 DevKit with a 433 MHz CC1101 and antenna](hardware/README.md) | [eglo-bridge.yaml](eglo-bridge.yaml) | Tested on a breadboard |
+| [Rev B.8 custom board](hardware/rev-b8/) with ESP32-C6, CC1101, USB-C and SMA | [eglo-b8.yaml](eglo-b8.yaml) | Untested prototype, 18 hand-soldered parts |
 
-A learned prefix takes priority over a configured prefix. The learn button
-rejects occupied slots and duplicate IDs. To clear learned assignments,
-erase the device's flash and reinstall (this resets both slots and all other
-local preferences). Unassigned rooms do not transmit. This release exposes
-two slots. Only the five-speed Torquay handsets tested are known to match.
+See the [hardware guide](hardware/README.md) for wiring and earlier board revisions. For a DevKit, disconnect power before wiring, use 3.3 V logic and connect GDO0 to GPIO17 (TX2) for transmission.
 
-## Home Assistant controls
+## Set up the bridge
 
-- **Sleep mode** sends light off and fan speed 3, then speed 2 after 30
-  minutes and speed 1 after 90 minutes total. It stays at speed 1 until
-  changed. Disabling the switch stops future steps and leaves the current
-  speed alone. A fan control change or manual override cancels the ramp.
-- **Manual override** blocks the supplied cooling automation for two hours.
-  Physical speed, fan off and timer presses activate it. Turn it off early
-  to allow cooling at the next check. For changes via the dashboard, enable
-  override yourself if you want to hold a speed. These switches reset on boot.
-- **Automatic cooling** is optional. Copy [the blueprint](home-assistant/cooling.yaml)
-  to `config/blueprints/automation/OpenTorquay/cooling.yaml`. Create one
-  automation per room, selecting the fan, its two switches and a room
-  temperature sensor in °C. Enabling it permits unattended starts. Every
-  five minutes it evaluates thresholds of 21, 23, 25, 27 and 29 °C with
-  a 0.5 °C margin in each direction. It skips unavailable inputs and pauses
-  during sleep or override. The native fan timers are independent of this
-  routine, so disable cooling when you want a longer guaranteed pause.
+1. Copy these files into the same ESPHome configuration directory.
+   - [eglo-bridge.yaml](eglo-bridge.yaml) for both boards
+   - [bridge.yaml](bridge.yaml), [room.yaml](room.yaml), [light-room.yaml](light-room.yaml) and [torquay.h](torquay.h)
+   - [eglo-b8.yaml](eglo-b8.yaml) if using Rev B.8
+2. In `eglo-bridge.yaml`, give `room_a_name` and `room_b_name` distinct names. Leave both remote prefixes at `"0"` for learning.
+3. Add `wifi_ssid`, `wifi_password`, `eglo_api_key` and `eglo_ota_password` to ESPHome secrets. Generate the API key with `openssl rand -base64 32`.
+4. In ESPHome Device Builder, install the configuration for your board over USB. Add the device to Home Assistant through the ESPHome integration.
 
-## Optional receive-only capture
+### Learn each remote
 
-Use a spare classic ESP32 DevKit with a 433 MHz CC1101 and antenna. Check the
-board and module labels first. The example assumes a 3.3 V radio and logic.
-Connect VCC to 3V3, GND to GND, SCK to GPIO18, SO to GPIO19, SI to GPIO23,
-CSN to GPIO21 and GDO2 to GPIO22. Leave GDO0 disconnected. The separate
-5 V receiver is for the scope only.
+1. Open the bridge in Home Assistant and press **Learn remote** for an empty room.
+2. Within 30 seconds, press **Fan Off** on that room’s remote. This turns the fan off. Keep other remotes idle.
+3. Check **Remote learning** for **Learned A** or **Learned B**. Repeat for the other room if needed.
+4. Leave the bridge powered for at least a minute to save the assignments. Check that the fan area is clear before testing.
 
-In ESPHome Device Builder, create a new device and adapt eglo-listener.yaml.
-Keep your generated API and OTA settings and Wi-Fi secrets. If using the
-example verbatim, define wifi_ssid, wifi_password, eglo_api_key (32 random
-bytes encoded as base64) and eglo_ota_password in Device Builder secrets.
-Verify the board and pins before installing over USB.
+Unassigned rooms cannot transmit. The bridge rejects duplicate remotes and occupied slots.
 
-Open Logs. Look for the eglo log tag with a 24-bit code and repeat count. Record five separate speed 1 presses on each handset, then speed 2
-and off. Use a local copy of captures.csv to note which fan responded.
-433.92 MHz and ASK/OOK are trial settings. If nothing repeats, check the
-wiring, modulation and pulse filter before concluding the remote is incompatible.
+### Calibrate the lights
 
-## Ceiling lights
+Select the actual light state under **Light calibration** for each room. If the light is off and you don’t know its last brightness, turn it on first and select **On (10%)**, **On (50%)** or **On (100%)**.
 
-Select the observed state in each room’s light calibration dropdown before
-using presets. If the light is off and its last level is unknown, switch it
-on, observe it and select On (10%), On (50%) or On (100%). Calibration never
-transmits. The dropdown reports Unconfirmed until a level is established.
-The default estimate is off with 100% remembered. The signed seed value
-sets the first estimate only. For example 50 means on at medium brightness
-and -10 means off with low brightness remembered.
+Calibration updates Home Assistant without operating the light. Repeat it whenever the estimate drifts.
 
-The slider rounds to 10%, 50% or 100%. The bridge sends 0x5B for on and
-0x5C for off. Changing levels requires one or two visible off/on cycles,
-each off for about half a second with two seconds between cycles. A rapid
-power-on request may wait up to 3.2 seconds to avoid an unintended step.
-Handset toggles (0xBC) interrupt the sequence. A quick handset off/on
-advances high → medium → low → high. The bridge saves estimates to flash
-periodically, so a sudden power loss can lose the latest change. Restoration
-does not send a command. Missed RF packets can cause drift. Correct the
-estimate from the dropdown if necessary.
+## Using the controls
 
-## Optional scope capture
+- **Fan** resumes the last known speed or starts at full speed if unknown. After a restart, select a speed or **Off** to establish the state.
+- **Timer buttons** use the fan’s built-in timer. A new timer replaces the previous one. Fan Off cancels it. The bridge forgets the estimated expiry on restart.
+- **Brightness** rounds to the nearest supported level. A quick off/on cycles high → medium → low → high. Changing levels causes one or two visible off/on cycles. A remote toggle interrupts the sequence.
+- **Sleep mode** turns the light off and sets speed 3, then speed 2 after 30 minutes and speed 1 after 90 minutes. It stays at speed 1. Changing the fan or enabling manual override cancels the sequence. Disabling sleep mode leaves the current speed unchanged.
 
-Export one press per CSV. Run
-`python3 scope.py A-speed1-1.csv --threshold 1.65 > A1-pulses.csv`
-for a 0–3.3 V signal. Choose the midpoint of the observed levels.
-The tool accepts seconds and volts or indexed X/CH1/Start/Increment exports.
-Positive durations are high and negative durations are low, in microseconds.
-Boundary pulses are discarded. See `python3 scope.py --help` for column options.
+## Optional automatic cooling
+
+**Enabling this automation allows the fan to start unattended.**
+
+1. Copy the [cooling blueprint](home-assistant/cooling.yaml) to `config/blueprints/automation/OpenTorquay/cooling.yaml` in Home Assistant.
+2. Create one automation per room. Select its fan, temperature sensor (°C), **Sleep mode** and **Manual override** switches.
+3. Enable the automation when you’re ready.
+
+The automation checks every five minutes. It uses thresholds of 21, 23, 25, 27 and 29 °C with a 0.5 °C margin in each direction. It skips unavailable inputs and pauses during sleep mode or manual override.
+
+Remote speed, Fan Off and timer presses pause cooling for two hours. For dashboard changes, enable **Manual override** yourself. Sleep mode and override reset on reboot. Disable cooling if you need it to stay paused for a longer fan timer.
+
+## Advanced setup and troubleshooting
+
+<details>
+<summary>Set remote IDs manually or clear learned assignments</summary>
+
+Set `eglo_a_prefix` and `eglo_b_prefix` in the bridge substitutions to `!secret eglo_a_prefix` and `!secret eglo_b_prefix`. In ESPHome secrets, use distinct nonzero 16-bit values such as `'0x1234'` and `'0x5678'`.
+
+Learned IDs take priority. Erasing flash and reinstalling clears **both rooms and all other local preferences**.
+
+</details>
+
+<details>
+<summary>Check remote compatibility without transmitting</summary>
+
+1. Use a classic ESP32 DevKit and the [wiring table](hardware/README.md). Leave GDO0 disconnected. Keep any 5 V receiver separate for scope use.
+2. Install [eglo-listener.yaml](eglo-listener.yaml) with the same secret names as the bridge. Give the listener a unique device name if running both devices.
+3. Open ESPHome logs and look for the `eglo` tag, a 24-bit code and a repeat count.
+4. For each handset, record five separate presses of speed 1, then test speed 2 and Fan Off. Note which fan responds in a private copy of [captures.csv](captures.csv).
+
+The listener starts at 433.92 MHz with ASK/OOK. If codes don’t repeat, check wiring, modulation and the pulse filter.
+
+</details>
+
+<details>
+<summary>Understand light timing and state estimates</summary>
+
+- The bridge sends `0x5B` for on and `0x5C` for off. The remote sends `0xBC` to toggle.
+- Each brightness step turns the light off for about half a second. Steps are two seconds apart. Turning on may take up to 3.2 seconds to avoid an unwanted step.
+- The receiver requires two matching frames within 75 ms for light toggles or 150 ms for other commands. It logs toggles within 250 ms of the last accepted toggle without changing the estimate. This timing was tested in one room.
+- The initial estimate is off with 100% remembered. Calibration shows **Unconfirmed** until a level is established. Optional first-boot seeds use positive values for on and negative for off, such as `50` or `-10`.
+- The bridge saves estimates periodically. Sudden power loss can lose the latest change. Restarting sends no commands.
+
+</details>
+
+<details>
+<summary>Convert oscilloscope captures</summary>
+
+Export one press per CSV. For a 0–3.3 V signal, run the following command.
+
+```sh
+python3 scope.py A-speed1-1.csv --threshold 1.65 > A1-pulses.csv
+```
+
+Use the midpoint of the measured voltage levels. The tool accepts seconds and volts or indexed X/CH1/Start/Increment exports. Positive durations indicate high pulses and negative durations indicate low pulses, in microseconds. Boundary pulses are discarded. Run `python3 scope.py --help` for column options.
+
+</details>
 
 ## Development
 
-Run `sh check.sh` with Python 3, a C++17 compiler, uv and OpenSSL. This runs synthetic tests and
-generates ESPHome C++ using temporary credentials. Tests simulate RF frames and light timing.
-Keep raw captures, device identifiers and credentials private. Use synthetic
-fixtures for contributions. The project is unaffiliated with EGLO.
+- Install Python 3, a C++17 compiler, uv and OpenSSL.
+- Run `sh check.sh` to test simulated RF frames and light timing and generate ESPHome C++ with temporary credentials.
+- Use synthetic test data. Keep raw captures, device IDs and credentials private.
 
-## Two-room bridge
-
-After identifying each remote, connect CC1101 GDO0 to TX2 (GPIO17) with
-power disconnected. Use eglo-bridge.yaml instead of the listener, with
-bridge.yaml, room.yaml, light-room.yaml and torquay.h alongside it. For manual provisioning, reference eglo_a_prefix and eglo_b_prefix
-with !secret in the substitutions and set them in secrets.yaml to distinct quoted hexadecimal strings such as '0x1234'
-and '0x5678'. Adjust the room labels in eglo-bridge.yaml. This is experimental
-and assumes the same command mapping as the two five-speed handsets tested.
-
-Each fan has five speeds (20% steps). Turning on resumes the last known
-speed, or defaults to full speed if no speed has been observed. The legacy light and reverse buttons send one toggle each. Sleep buttons send the handset's
-1, 2, 4 or 8 hour timer command. A second timer replaces the estimated
-expiry, and off cancels it. At expiry only the displayed state changes.
-Timer estimates are lost on reboot. After restart, use an explicit speed or
-off to establish state. No command is transmitted on boot.
-
-The receiver uses two matching frames within 75 ms for light toggles and 150 ms for other commands.
-For each room, the bridge logs physical light toggles but skips the state update
-when a press starts less than 250 ms after the last accepted light toggle.
-This provisional timing estimate is based on remote tests in one room.
-The last-command sensors identify the command source. The bridge cannot
-confirm motor or light state, detect missed commands or hear the remote
-while transmitting. A light button is a short press only.
-
-## Licence
-
-OpenTorquay is available under the [MIT licence](LICENSE), including version 0.1.0.
+OpenTorquay is an independent project unaffiliated with EGLO. Released under the [MIT licence](LICENSE), including version 0.1.0.

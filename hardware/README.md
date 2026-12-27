@@ -1,5 +1,9 @@
 # OpenTorquay hardware
 
+[Rev B.8](rev-b8/) is the current untested prototype with a protected transmit line, revised USB and SMA routing and 18 hand-fitted parts.
+
+[Rev B.7](rev-b7/) uses the wide DreamLNK SMA jack and B.6 firmware. The reduced assembly leaves 17 parts for hand soldering.
+
 [Revision B.6](rev-b6/) uses the ESP32-C6 and [its own firmware](../eglo-b6.yaml). The factory fits everything except the USB-C and SMA connectors.
 
 [Revision B.5](rev-b5/) uses 0.30 mm drills and a two-part factory assembly option. Local reflow is required for the ESP32-S3.

@@ -12,3 +12,8 @@ secrets*.yaml
 *.kicad_pcb-bak
 *-backups/
 ~*.lck
+
+!hardware/rev-b7/*.csv
+
+!hardware/rev-b8/*.csv
+.history/

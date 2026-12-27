@@ -24,3 +24,6 @@ uvx esphome@2026.12.2 compile --only-generate "$tmp/eglo-b1.yaml"
 
 cp eglo-b6.yaml "$tmp/"
 uvx esphome@2026.12.2 compile --only-generate "$tmp/eglo-b6.yaml"
+
+cp eglo-b8.yaml "$tmp/"
+uvx esphome@2026.12.2 compile --only-generate "$tmp/eglo-b8.yaml"
